@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jobit – Find Your Dream Job</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="navbar">
+      <h1 class="logo">Jobit<span>.</span></h1>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#" class="nav-home">Home</a></li>
+          <li>
+            <button id="openBookmarksBtn" class="nav-btn">
+              Bookmarks <span id="bookmarkCount">0</span>
+            </button>
+          </li>
+          <li><a href="#" class="nav-about">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-inner">
+        <h2 class="hero-title">Find your next great job</h2>
+        <p class="hero-sub">
+          Search real job listings from remote-friendly companies. Clean,
+          simple, and fast — built for your portfolio.
+        </p>
+        <div class="hero-cta">
+          <input
+            id="heroSearchInput"
+            type="text"
+            placeholder="Try 'Frontend' or 'Designer'..."
+          />
+          <button id="heroSearchBtn" class="cta-btn">Search Jobs</button>
+        </div>
+        <p class="hint">
+          Tip: use filters below to narrow results by location or remote.
+        </p>
+        <img
+          src="assets/hero-vector.png"
+          alt="Job search illustration"
+          class="hero-img"
+        />
+      </div>
+    </section>
+
+    <section class="search-section">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search job title, company, or skill..."
+      />
+      <select id="locationFilter">
+        <option value="">All Locations</option>
+      </select>
+      <select id="typeFilter">
+        <option value="">All Job Types</option>
+        <option value="remote">Remote</option>
+        <option value="on-site">On-site</option>
+      </select>
+      <button id="searchBtn" class="icon-btn">
+        <i class="ri-search-line"></i>
+      </button>
+    </section>
+
+    <main class="jobs-container-wrapper">
+      <main class="jobs-container" id="jobsContainer"></main>
+
+      <div class="load-more-wrap">
+        <button id="loadMoreBtn" class="load-more-btn">Load more</button>
+      </div>
+    </main>
+
+    <aside id="bookmarksPanel" class="bookmarks-panel hidden">
+      <div class="panel-header">
+        <h3>Saved Jobs</h3>
+        <button id="closeBookmarksBtn" class="close-btn">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+      <div id="bookmarksList" class="bookmarks-list"></div>
+      <div class="panel-footer">
+        <button id="clearBookmarksBtn" class="clear-btn">Clear all</button>
+      </div>
+    </aside>
+
+    <div id="panelOverlay" class="overlay hidden"></div>
+    <div id="jobDetailModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn" id="closeJobModal">&times;</span>
+        <h2 id="modalJobTitle"></h2>
+        <p id="modalJobCompany" style="font-weight: 500; color: #475569"></p>
+        <p id="modalJobLocation" style="font-weight: 500; color: #475569"></p>
+        <p id="modalJobType" style="font-weight: 500; color: #475569"></p>
+        <p id="modalJobDesc" style="margin-top: 1rem"></p>
+        <a
+          id="modalApplyBtn"
+          class="apply-btn"
+          target="_blank"
+          rel="noopener"
+          style="margin-top: 1rem; display: inline-block"
+          >Apply Now</a
+        >
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
